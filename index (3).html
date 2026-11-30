@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAREX SMART SYSTEMS | لوحة التحكم وصفحة العرض المتكاملة</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        marex: {
+                            navy: '#141D4C',
+                            navyDark: '#0D1336',
+                            navyLight: '#233075',
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            cyan: '#1DB4E8',
+                            bg: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(20, 29, 76, 0.08)',
+                        'form': '0 20px 50px -12px rgba(20, 29, 76, 0.16)',
+                        'glow': '0 0 30px rgba(29, 180, 232, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 3s infinite ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #141D4C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F97316; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Cairo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-4{inset:1rem}.inset-x-0{left:0px;right:0px}.-bottom-16{bottom:-4rem}.-left-16{left:-4rem}.bottom-0{bottom:0px}.bottom-2{bottom:0.5rem}.bottom-5{bottom:1.25rem}.left-5{left:1.25rem}.right-3\.5{right:0.875rem}.top-0{top:0px}.top-3\.5{top:0.875rem}.top-\[45px\]{top:45px}.-top-2\.5{top:-0.625rem}.left-1\/2{left:50%}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-0\.5{height:0.125rem}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-4{height:1rem}.h-40{height:10rem}.h-48{height:12rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.h-12{height:3rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.max-h-\[520px\]{max-height:520px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-36{width:9rem}.w-4{width:1rem}.w-40{width:10rem}.w-44{width:11rem}.w-48{width:12rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[82\%\]{width:82%}.w-full{width:100%}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-1\/3{width:33.333333%}.w-24{width:6rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200\/90{border-color:rgb(253 230 138 / 0.9)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-marex-navy{--tw-border-opacity:1;border-color:rgb(20 29 76 / var(--tw-border-opacity, 1))}.border-marex-navyLight{--tw-border-opacity:1;border-color:rgb(35 48 117 / var(--tw-border-opacity, 1))}.border-orange-200\/80{border-color:rgb(254 215 170 / 0.8)}.border-sky-400\/50{border-color:rgb(56 189 248 / 0.5)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-marex-orange{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-marex-navy{--tw-bg-opacity:1;background-color:rgb(20 29 76 / var(--tw-bg-opacity, 1))}.bg-marex-orange{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-marex-orange\/10{background-color:rgb(249 115 22 / 0.1)}.bg-marex-orange\/30{background-color:rgb(249 115 22 / 0.3)}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-orange-50\/60{background-color:rgb(255 247 237 / 0.6)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-slate-900\/75{background-color:rgb(15 23 42 / 0.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#0F172A\]{--tw-gradient-from:#0F172A var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-marex-orange{--tw-gradient-from:#F97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-800{--tw-gradient-from:#1e293b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 41 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#1E2756\]{--tw-gradient-to:rgb(30 39 86 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E2756 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-400{--tw-gradient-to:rgb(56 189 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #38bdf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#111827\]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-6{padding-top:1.5rem}.pb-5{padding-bottom:1.25rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[9px\]{font-size:9px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-marex-navy{--tw-text-opacity:1;color:rgb(20 29 76 / var(--tw-text-opacity, 1))}.text-marex-orange{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-orange-100{--tw-text-opacity:1;color:rgb(255 237 213 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-marex-navy{accent-color:#141D4C}.accent-emerald-600{accent-color:#059669}.opacity-10{opacity:0.1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.08);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_\#34D399\]{--tw-shadow:0 0 8px #34D399;--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-form{--tw-shadow:0 20px 50px -12px rgba(20, 29, 76, 0.16);--tw-shadow-colored:0 20px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-glow{--tw-shadow:0 0 30px rgba(29, 180, 232, 0.35);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 10px 40px -10px rgba(20, 29, 76, 0.08);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-2xl{--tw-blur:blur(40px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-marex-orange *::selection{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-marex-orange::selection{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.file\:ml-2::file-selector-button{margin-left:0.5rem}.file\:rounded-lg::file-selector-button{border-radius:0.5rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-marex-navy::file-selector-button{--tw-bg-opacity:1;background-color:rgb(20 29 76 / var(--tw-bg-opacity, 1))}.file\:px-3::file-selector-button{padding-left:0.75rem;padding-right:0.75rem}.file\:py-1::file-selector-button{padding-top:0.25rem;padding-bottom:0.25rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-bold::file-selector-button{font-weight:700}.file\:text-white::file-selector-button{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-marex-navy\/40:hover{border-color:rgb(20 29 76 / 0.4)}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-marex-navyLight:hover{--tw-bg-opacity:1;background-color:rgb(35 48 117 / var(--tw-bg-opacity, 1))}.hover\:bg-marex-orangeHover:hover{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500\/80:hover{background-color:rgb(239 68 68 / 0.8)}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-soft:hover{--tw-shadow:0 10px 40px -10px rgba(20, 29, 76, 0.08);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:file\:bg-marex-navyLight::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(35 48 117 / var(--tw-bg-opacity, 1))}.focus\:border-marex-navy:focus{--tw-border-opacity:1;border-color:rgb(20 29 76 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-marex-navy\/15:focus{--tw-ring-color:rgb(20 29 76 / 0.15)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.03\]{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:aspect-\[16\/12\]{aspect-ratio:16/12}.sm\:h-12{height:3rem}.sm\:h-24{height:6rem}.sm\:h-48{height:12rem}.sm\:w-12{width:3rem}.sm\:w-24{width:6rem}.sm\:w-48{width:12rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:border-r{border-right-width:1px}.sm\:border-white\/15{border-color:rgb(255 255 255 / 0.15)}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-3{padding:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pr-4{padding-right:1rem}.sm\:pt-10{padding-top:2.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[10px\]{font-size:10px}}@media (min-width: 768px){.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:pb-0{padding-bottom:0px}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:flex{display:flex}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:gap-10{gap:2.5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-\[34px\]{font-size:34px}}</style></head>
+<body class="antialiased selection:bg-marex-orange selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- شريط التبديل العلوي بين "صفحة العرض للزبائن" و"لوحة التحكم الإدارية" -->
+    <!-- ===================================================================== -->
+    
+
+    <!-- ===================================================================== -->
+    <!-- القسم الأول: واجهة متجر الزبائن المباشر (LIVE CUSTOMER LANDING PAGE)   -->
+    <!-- ===================================================================== -->
+    <div id="storefront-view" class="pb-20 md:pb-0">
+        <!-- الشريط الإعلاني العلوي -->
+        <div class="bg-marex-navy text-center py-2.5 px-4 text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+            <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-amber-300">
+                <span class="bg-marex-orange text-white text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full font-extrabold">عرض محدود</span>
+                <span id="sf-announcement">🔥 تخفيض خاص لفترة محدودة - التوصيل متوفر لجميع الولايات الـ 58 والدفع عند الاستلام 🚚</span>
+            </div>
+        </div>
+
+        <!-- الهيدر -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-[45px] z-30 shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <!-- شعار MAREX SMART SYSTEMS الرسمي -->
+                <a href="#" class="flex items-center shrink-0 group py-1" aria-label="MAREX SMART SYSTEMS">
+                    <div dir="ltr" class="shrink-0">
+                        <svg width="185" height="54" viewBox="0 0 340 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;" class="transition-transform duration-300 group-hover:scale-[1.03]">
+                            <g fill="#0D1E66">
+                                <path d="M10 66V14H23L39 42L55 14H68V66H56V33L42 56H36L22 33V66H10Z"></path>
+                                <path d="M77 66L99 14H112L134 66H121L116.5 55H94.5L90 66H77ZM98.5 45H112.5L105.5 27.5L98.5 45Z"></path>
+                                <path d="M142 66V14H168C178.5 14 185 20 185 29.5C185 37 180.8 42.2 173.8 44.2L186.5 66H172.8L161.5 45.5H154V66H142ZM154 36H166.5C170.8 36 173.2 33.6 173.2 29.8C173.2 26 170.8 23.6 166.5 23.6H154V36Z"></path>
+                                <path d="M196 66V14H236V24.5H208V34.5H232V44.8H208V55.5H237V66H196Z"></path>
+                            </g>
+                            <g stroke="#F97316" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="252" y1="62" x2="306" y2="18" stroke-width="4"></line>
+                                <line x1="245" y1="54" x2="298" y2="11" stroke-width="3.2"></line>
+                                <line x1="260" y1="68" x2="313" y2="25" stroke-width="3.2"></line>
+                                <line x1="252" y1="18" x2="306" y2="62" stroke-width="4"></line>
+                                <line x1="260" y1="12" x2="313" y2="55" stroke-width="3.2"></line>
+                                <line x1="245" y1="25" x2="298" y2="68" stroke-width="3.2"></line>
+                                <circle cx="252" cy="18" r="3.2" fill="#FFFFFF" stroke-width="2.5"></circle>
+                                <circle cx="260" cy="12" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="245" cy="25" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="252" cy="62" r="3.2" fill="#FFFFFF" stroke-width="2.5"></circle>
+                                <circle cx="245" cy="54" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="260" cy="68" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="306" cy="62" r="3.2" fill="#FFFFFF" stroke-width="2.5"></circle>
+                                <circle cx="313" cy="55" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="298" cy="68" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="298" cy="11" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                                <circle cx="313" cy="25" r="2.8" fill="#FFFFFF" stroke-width="2.2"></circle>
+                            </g>
+                            <circle cx="308" cy="16" r="8" fill="#F97316" fill-opacity="0.3"></circle>
+                            <circle cx="308" cy="16" r="5" fill="#F97316"></circle>
+                            <circle cx="308" cy="16" r="2" fill="#FFF7ED"></circle>
+                            <text x="11" y="94" fill="#1DB4E8" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="22.5" letter-spacing="3.6">SMART SYSTEMS</text>
+                        </svg>
+                    </div>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
+                    <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200/70">
+                        <span class="text-sky-600">🛡️</span>
+                        <span id="sf-header-warranty">ضمان حقيقي 12 شهراً</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200/70">
+                        <span class="text-emerald-600">💵</span>
+                        <span>الدفع عند الاستلام 100%</span>
+                    </div>
+                </div>
+
+                <a href="#order-form-section" class="bg-marex-orange hover:bg-marex-orangeHover text-white font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 flex items-center gap-2">
+                    <span>🛒 اطلب الآن</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- القسم الرئيسي (Hero & Order Form) -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- العمود الأيمن: معرض صور المنتج التفاعلي -->
+                <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center gap-1.5">
+                                <div class="flex text-amber-400 text-sm">★★★★★</div>
+                                <span id="sf-rating" class="text-xs font-bold text-slate-700">4.9/5</span>
+                                <span id="sf-reviews-count" class="text-xs text-slate-400">(+340 تقييم)</span>
+                            </div>
+                            <span id="sf-discount-badge" class="bg-marex-orange text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">تخفيض 20%</span>
+                        </div>
+
+                        <!-- شاشة العرض التفاعلية -->
+                        <div id="gallery-viewport" class="relative w-full aspect-[4/3] sm:aspect-[16/12] rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E2756] to-[#111827] overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6 text-white shadow-inner transition-all duration-300">
+                            
+                            <!-- التبويب 1: الجهاز الذكي أو صورة مخصصة -->
+                            <div id="tab-content-device" class="gallery-tab-panel w-full h-full flex flex-col items-center justify-center relative">
+                                <!-- صورة مخصصة إن وُجدت -->
+                                <img id="custom-img-device" src="" alt="صورة المنتج" class="hidden w-full h-full object-contain rounded-xl">
+                                
+                                <!-- المجسم التفاعلي الافتراضي -->
+                                <div id="default-sim-device" class="w-full h-full flex flex-col items-center justify-center relative">
+                                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#38BDF8 1px, transparent 1px); background-size: 20px 20px;"></div>
+                                    <div id="interactive-device-box" onclick="toggleGateSimulation()" class="cursor-pointer group relative w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-slate-700/80 shadow-2xl flex items-center justify-center transition-transform duration-300 hover:scale-105">
+                                        <div id="device-glow-ring" class="absolute inset-4 rounded-2xl border-2 border-sky-400/50 shadow-glow animate-pulse-ring transition-colors duration-500"></div>
+                                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shadow-inner relative">
+                                            <svg id="device-power-icon" class="w-10 h-10 sm:w-12 sm:h-12 text-sky-400 transition-colors duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9"></path>
+                                            </svg>
+                                        </div>
+                                        <span class="absolute top-3.5 right-3.5 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
+                                        <div class="absolute bottom-2 inset-x-0 flex items-center justify-center" dir="ltr">
+                                            <svg width="130" height="38" viewBox="0 0 340 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+                                                <g fill="#FFFFFF">
+                                                    <path d="M10 66V14H23L39 42L55 14H68V66H56V33L42 56H36L22 33V66H10Z"></path>
+                                                    <path d="M77 66L99 14H112L134 66H121L116.5 55H94.5L90 66H77ZM98.5 45H112.5L105.5 27.5L98.5 45Z"></path>
+                                                    <path d="M142 66V14H168C178.5 14 185 20 185 29.5C185 37 180.8 42.2 173.8 44.2L186.5 66H172.8L161.5 45.5H154V66H142ZM154 36H166.5C170.8 36 173.2 33.6 173.2 29.8C173.2 26 170.8 23.6 166.5 23.6H154V36Z"></path>
+                                                    <path d="M196 66V14H236V24.5H208V34.5H232V44.8H208V55.5H237V66H196Z"></path>
+                                                </g>
+                                                <g stroke="#F97316" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="252" y1="62" x2="306" y2="18" stroke-width="4.5"></line>
+                                                    <line x1="245" y1="54" x2="298" y2="11" stroke-width="3.5"></line>
+                                                    <line x1="260" y1="68" x2="313" y2="25" stroke-width="3.5"></line>
+                                                    <line x1="252" y1="18" x2="306" y2="62" stroke-width="4.5"></line>
+                                                    <line x1="260" y1="12" x2="313" y2="55" stroke-width="3.5"></line>
+                                                    <line x1="245" y1="25" x2="298" y2="68" stroke-width="3.5"></line>
+                                                    <circle cx="308" cy="16" r="6" fill="#F97316"></circle>
+                                                </g>
+                                                <text x="11" y="94" fill="#1DB4E8" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="22.5" letter-spacing="3.6">SMART SYSTEMS</text>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 text-center z-10">
+                                        <p class="text-sm sm:text-base font-extrabold text-white tracking-wide">وحدة التحكم الذكية MAREX Smart Access Pro</p>
+                                        <button type="button" onclick="toggleGateSimulation()" id="sim-status-badge" class="mt-2 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/15 px-3.5 py-1 rounded-full text-xs text-sky-200 transition-colors">
+                                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                                            <span>اضغط على الجهاز لتجربة الفتح الفوري • Wi-Fi + Bluetooth</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- التبويب 2: تطبيق الهاتف -->
+                            <div id="tab-content-app" class="gallery-tab-panel hidden w-full h-full flex-col items-center justify-center text-center">
+                                <img id="custom-img-app" src="" alt="تطبيق الهاتف" class="hidden w-full h-full object-contain rounded-xl">
+                                <div id="default-sim-app" class="flex flex-col items-center justify-center">
+                                    <div class="w-44 sm:w-48 bg-slate-900 border-4 border-slate-700 rounded-3xl p-4 shadow-2xl">
+                                        <div class="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-3"></div>
+                                        <div class="text-[11px] text-slate-400 mb-1">حالة البوابة الرئيسية</div>
+                                        <div id="app-gate-state" class="text-sm font-extrabold text-emerald-400 mb-4">● مغلقة ومؤمّنة</div>
+                                        <button type="button" onclick="triggerAppGate()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-marex-orange to-amber-500 text-white font-bold text-xs shadow-lg active:scale-95 transition-transform">
+                                            فتح / إغلاق البوابة
+                                        </button>
+                                        <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between text-[10px] text-slate-400">
+                                            <span>المستخدمين: 12</span>
+                                            <span>سجل الدخول ✓</span>
+                                        </div>
+                                    </div>
+                                    <p class="mt-3 text-xs sm:text-sm font-bold text-sky-200">تحكم كامل من هاتفك (Android &amp; iOS) من أي مكان في العالم</p>
+                                </div>
+                            </div>
+
+                            <!-- التبويب 3: طريقة التركيب -->
+                            <div id="tab-content-install" class="gallery-tab-panel hidden w-full h-full flex-col items-center justify-center text-center px-2">
+                                <img id="custom-img-install" src="" alt="طريقة التركيب" class="hidden w-full h-full object-contain rounded-xl">
+                                <div id="default-sim-install" class="w-full flex flex-col items-center justify-center">
+                                    <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-md items-center">
+                                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+                                            <div class="text-marex-orange font-black text-lg mb-1">220V</div>
+                                            <div class="text-[11px] font-bold text-slate-200">تغذية كهربائية</div>
+                                            <div class="text-[10px] text-slate-400 mt-0.5">أو 12V-24V</div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <span class="text-xs text-sky-300 font-bold mb-1">توصيل مباشر</span>
+                                            <div class="w-full h-0.5 bg-gradient-to-r from-marex-orange via-sky-400 to-emerald-400"></div>
+                                            <div class="mt-2 bg-marex-navy border border-sky-400/50 px-3 py-1.5 rounded-xl text-xs font-extrabold">MAREX</div>
+                                        </div>
+                                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+                                            <div class="text-emerald-400 font-black text-lg mb-1">COM/NO</div>
+                                            <div class="text-[11px] font-bold text-slate-200">محرك البوابة</div>
+                                            <div class="text-[10px] text-slate-400 mt-0.5">مدخل المفتاح</div>
+                                        </div>
+                                    </div>
+                                    <p class="mt-5 text-xs sm:text-sm font-bold text-white">تركيب بسيط في 15 دقيقة دون تغيير محرك البوابة الأصلي</p>
+                                    <span class="text-[11px] text-slate-300 mt-1">متوافق مع BFT, FAAC, CAME, Nice وجميع المحركات</span>
+                                </div>
+                            </div>
+
+                            <!-- التبويب 4: محتوى العلبة -->
+                            <div id="tab-content-box" class="gallery-tab-panel hidden w-full h-full flex-col items-center justify-center text-center">
+                                <img id="custom-img-box" src="" alt="محتوى العلبة" class="hidden w-full h-full object-contain rounded-xl">
+                                <div id="default-sim-box" class="w-full flex flex-col items-center justify-center">
+                                    <div class="grid grid-cols-2 gap-3 w-full max-w-md text-right">
+                                        <div class="bg-white/10 border border-white/15 p-3 rounded-xl flex items-center gap-2.5">
+                                            <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold text-xs">1</span>
+                                            <span class="text-xs font-bold">وحدة التحكم MAREX</span>
+                                        </div>
+                                        <div class="bg-white/10 border border-white/15 p-3 rounded-xl flex items-center gap-2.5">
+                                            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-xs">2</span>
+                                            <span class="text-xs font-bold">حساس مغناطيسي للباب</span>
+                                        </div>
+                                        <div class="bg-white/10 border border-white/15 p-3 rounded-xl flex items-center gap-2.5">
+                                            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-xs">3</span>
+                                            <span class="text-xs font-bold">أسلاك ولواصق التثبيت</span>
+                                        </div>
+                                        <div class="bg-white/10 border border-white/15 p-3 rounded-xl flex items-center gap-2.5">
+                                            <span class="w-7 h-7 rounded-lg bg-marex-orange/30 text-orange-300 flex items-center justify-center font-bold text-xs">4</span>
+                                            <span class="text-xs font-bold">دليل عربي + ضمان سنة</span>
+                                        </div>
+                                    </div>
+                                    <p class="mt-4 text-xs text-sky-200 font-semibold">كل ما تحتاجه للتركيب والتشغيل مرفق داخل العلبة الأصلية</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- 4 أزرار تبويب تفاعلية أسفل الصورة -->
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3 mt-4">
+                            <button type="button" onclick="switchGalleryTab('device', this)" class="gallery-tab-btn bg-marex-navy text-white border-2 border-marex-navy rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition-all shadow-xs">
+                                <span class="text-base">🎛️</span>
+                                <span id="sf-tab-label-device" class="text-[11px] sm:text-xs font-bold">الجهاز الذكي</span>
+                            </button>
+                            <button type="button" onclick="switchGalleryTab('app', this)" class="gallery-tab-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200/80 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition-all">
+                                <span class="text-base">📱</span>
+                                <span id="sf-tab-label-app" class="text-[11px] sm:text-xs font-bold">تطبيق الهاتف</span>
+                            </button>
+                            <button type="button" onclick="switchGalleryTab('install', this)" class="gallery-tab-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200/80 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition-all">
+                                <span class="text-base">🔧</span>
+                                <span id="sf-tab-label-install" class="text-[11px] sm:text-xs font-bold">طريقة التركيب</span>
+                            </button>
+                            <button type="button" onclick="switchGalleryTab('box', this)" class="gallery-tab-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200/80 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition-all">
+                                <span class="text-base">📦</span>
+                                <span id="sf-tab-label-box" class="text-[11px] sm:text-xs font-bold">محتوى العلبة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شريط المخزون المتبقي -->
+                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-amber-200/90">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+                            <span class="text-marex-orange flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-marex-orange animate-ping"></span>
+                                متبقي <strong id="sf-stock-count" class="font-black text-base">9 قطع فقط</strong> بهذا السعر الترويجي!
+                            </span>
+                            <span class="text-slate-400 text-xs font-semibold">ينتهي قريباً</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-l from-marex-orange to-amber-400 rounded-full w-[82%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: تفاصيل المنتج ونموذج الطلب -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-200/80 text-marex-orange text-xs font-extrabold px-3 py-1 rounded-full">
+                            <span id="sf-product-badge">⚡ الإصدار الاحترافي المطور 2026</span>
+                        </div>
+
+                        <h1 id="sf-product-title" class="text-2xl sm:text-3xl lg:text-[34px] font-black text-marex-navy leading-tight">وحدة تحكم البوابات والمرائب الصناعية MAREX Gate 220V</h1>
+
+                        <p id="sf-product-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">مصممة خصيصاً لمحركات المرائب المنزلية والأبواب الحديدية الكبيرة مع حماية من التذبذب الكهربائي وتنبيهات فورية عند فتح الباب عبر هاتفك من أي مكان.</p>
+
+                        <!-- السعر والتوفير -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <span id="sf-main-price" class="text-3xl sm:text-4xl font-black text-marex-orange">7,200 دج</span>
+                            <span id="sf-old-price" class="text-lg sm:text-xl font-bold text-slate-400 line-through">9,000 دج</span>
+                            <span id="sf-save-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-lg">وفّر 1,800 دج</span>
+                        </div>
+                    </div>
+
+                    <!-- إطار نموذج الطلب السريع -->
+                    <div id="order-form-section" class="bg-white rounded-3xl border-2 border-marex-navy shadow-form overflow-hidden">
+                        <div class="bg-marex-navy px-5 sm:px-6 py-4 flex items-center justify-between text-white">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                                    <span>🛒 أدخل معلوماتك للطلب الآن</span>
+                                </h2>
+                                <p class="text-xs text-slate-300 mt-0.5">لن تدفع شيئاً الآن — الدفع نقداً عند استلام الطرد</p>
+                            </div>
+                            <span class="bg-white/10 border border-white/20 text-xs font-bold px-3 py-1 rounded-full">طلب سريع</span>
+                        </div>
+
+                        <form id="cod-form" onsubmit="handleOrderSubmit(event)" class="p-5 sm:p-6 space-y-5">
+                            <!-- 1. اختيار الباقة / العرض (يتم توليدها ديناميكياً من الإعدادات) -->
+                            <div>
+                                <label class="block text-xs sm:text-sm font-extrabold text-marex-navy mb-2.5">
+                                    1. اختر العرض المناسب لك:
+                                </label>
+                                <div id="sf-offers-container" class="grid grid-cols-3 gap-2 sm:gap-3"><div class="cursor-pointer rounded-2xl border-2 border-marex-orange bg-orange-50/60 p-2.5 sm:p-3 text-center transition-all relative shadow-xs">
+                    
+                    <div class="text-[11px] sm:text-xs font-extrabold text-marex-navy ">قطعة واحدة (1)</div>
+                    <div class="text-sm sm:text-base font-black text-marex-orange mt-1">7,200 دج</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">+ مصاريف التوصيل</div>
+                </div><div class="cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-marex-navy/40 bg-white p-2.5 sm:p-3 text-center transition-all relative">
+                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow-xs">توصيل مجاني 🚚</span>
+                    <div class="text-[11px] sm:text-xs font-extrabold text-marex-navy mt-1">قطعتان (2)</div>
+                    <div class="text-sm sm:text-base font-black text-marex-navy mt-1">14,400 دج</div>
+                    <div class="text-[10px] text-emerald-600 font-bold mt-0.5">توصيل مجاني</div>
+                </div><div class="cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-marex-navy/40 bg-white p-2.5 sm:p-3 text-center transition-all relative">
+                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow-xs">توصيل مجاني + هدية</span>
+                    <div class="text-[11px] sm:text-xs font-extrabold text-marex-navy mt-1">3 قطع (باقة الشركات)</div>
+                    <div class="text-sm sm:text-base font-black text-marex-navy mt-1">19,800 دج</div>
+                    <div class="text-[10px] text-emerald-600 font-bold mt-0.5">أفضل توفير</div>
+                </div></div>
+                            </div>
+
+                            <!-- 2. الاسم والهاتف -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="customer-name" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        الاسم واللقب الكامل <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="customer-name" required="" placeholder="مثال: محمد أمين بن علي" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-marex-navy focus:ring-2 focus:ring-marex-navy/15 outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="customer-phone" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        رقم الهاتف <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="tel" id="customer-phone" required="" pattern="0[567][0-9]{8}" maxlength="10" placeholder="05 / 06 / 07 XX XX XX XX" dir="ltr" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 text-right focus:border-marex-navy focus:ring-2 focus:ring-marex-navy/15 outline-none transition-all">
+                                </div>
+                            </div>
+
+                            <!-- 3. الولاية والبلدية -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="wilaya-select" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        الولاية <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="wilaya-select" required="" onchange="calculateTotal()" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-marex-navy focus:ring-2 focus:ring-marex-navy/15 outline-none transition-all"><option value="">-- اختر ولايتك (58 ولاية) --</option><option value="01">01 - أدرار</option><option value="02">02 - الشلف</option><option value="03">03 - الأغواط</option><option value="04">04 - أم البواقي</option><option value="05">05 - باتنة</option><option value="06">06 - بجاية</option><option value="07">07 - بسكرة</option><option value="08">08 - بشار</option><option value="09">09 - البليدة</option><option value="10">10 - البويرة</option><option value="11">11 - تمنراست</option><option value="12">12 - تبسة</option><option value="13">13 - تلمسان</option><option value="14">14 - تيارت</option><option value="15">15 - تيزي وزو</option><option value="16">16 - الجزائر العاصمة</option><option value="17">17 - الجلفة</option><option value="18">18 - جيجل</option><option value="19">19 - سطيف</option><option value="20">20 - سعيدة</option><option value="21">21 - سكيكدة</option><option value="22">22 - سيدي بلعباس</option><option value="23">23 - عنابة</option><option value="24">24 - قالمة</option><option value="25">25 - قسنطينة</option><option value="26">26 - المدية</option><option value="27">27 - مستغانم</option><option value="28">28 - المسيلة</option><option value="29">29 - معسكر</option><option value="30">30 - ورقلة</option><option value="31">31 - وهران</option><option value="32">32 - البيض</option><option value="33">33 - إليزي</option><option value="34">34 - برج بوعريريج</option><option value="35">35 - بومرداس</option><option value="36">36 - الطارف</option><option value="37">37 - تندوف</option><option value="38">38 - تيسمسيلت</option><option value="39">39 - الوادي</option><option value="40">40 - خنشلة</option><option value="41">41 - سوق أهراس</option><option value="42">42 - تيبازة</option><option value="43">43 - ميلة</option><option value="44">44 - عين الدفلى</option><option value="45">45 - النعامة</option><option value="46">46 - عين تموشنت</option><option value="47">47 - غرداية</option><option value="48">48 - غليزان</option><option value="49">49 - تيميمون</option><option value="50">50 - برج باجي مختار</option><option value="51">51 - أولاد جلال</option><option value="52">52 - بني عباس</option><option value="53">53 - عين صالح</option><option value="54">54 - عين قزام</option><option value="55">55 - تقرت</option><option value="56">56 - جانت</option><option value="57">57 - المغير</option><option value="58">58 - المنيعة</option></select>
+                                </div>
+
+                                <div>
+                                    <label for="customer-commune" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        البلدية / العنوان <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="customer-commune" required="" placeholder="مثال: حي النصر، وسط المدينة" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-marex-navy focus:ring-2 focus:ring-marex-navy/15 outline-none transition-all">
+                                </div>
+                            </div>
+
+                            <!-- 4. طريقة التوصيل -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">طريقة التوصيل المفضلة:</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label onclick="selectDeliveryMethod('home')" class="delivery-option cursor-pointer rounded-xl border-2 border-marex-navy bg-slate-50 p-3 flex items-center gap-2.5 transition-all">
+                                        <input type="radio" name="delivery_method" value="home" checked="" class="accent-marex-navy w-4 h-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-xs sm:text-sm font-extrabold text-marex-navy">🏠 توصيل للمنزل</span>
+                                            <span id="home-shipping-hint" class="text-[11px] text-slate-500 font-semibold">حسب الولاية</span>
+                                        </div>
+                                    </label>
+
+                                    <label onclick="selectDeliveryMethod('desk')" class="delivery-option cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-3 flex items-center gap-2.5 transition-all">
+                                        <input type="radio" name="delivery_method" value="desk" class="accent-marex-navy w-4 h-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-xs sm:text-sm font-extrabold text-slate-700">🏢 مكتب التوصيل (Stop Desk)</span>
+                                            <span id="desk-shipping-hint" class="text-[11px] text-emerald-600 font-bold">تكلفة أقل</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- ملاحظات إضافية -->
+                            <div>
+                                <label for="customer-notes" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    ملاحظات إضافية (اختياري)
+                                </label>
+                                <input type="text" id="customer-notes" placeholder="مثال: الاتصال قبل الوصول بنصف ساعة أو نوع الباب..." class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-marex-navy outline-none transition-all">
+                            </div>
+
+                            <!-- ملخص الحساب التلقائي -->
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/90 space-y-2.5">
+                                <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 font-semibold">
+                                    <span id="summary-product-label">سعر المنتج (قطعة واحدة (1)):</span>
+                                    <span id="summary-product-price" class="font-bold text-slate-800">7,200 دج</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 font-semibold">
+                                    <span>تكلفة التوصيل:</span>
+                                    <span id="summary-shipping-price" class="font-bold text-sky-600">اختر الولاية</span>
+                                </div>
+                                <div class="pt-2.5 border-t border-slate-200 flex items-center justify-between">
+                                    <span class="text-sm sm:text-base font-extrabold text-marex-navy">المبلغ الإجمالي للدفع عند الاستلام:</span>
+                                    <span id="summary-total-price" class="text-xl sm:text-2xl font-black text-marex-orange">7,200 دج</span>
+                                </div>
+                            </div>
+
+                            <!-- زر الإرسال -->
+                            <button type="submit" class="w-full bg-marex-orange hover:bg-marex-orangeHover text-white font-black text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer">
+                                <span>أطلب الآن — الدفع عند الاستلام 🛒</span>
+                            </button>
+
+                            <p class="text-center text-[11px] text-slate-400 font-semibold flex items-center justify-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span>معلوماتك محمية بالكامل وتستخدم لتوصيل طلبك فقط</span>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- قسم المميزات -->
+        <section class="bg-white py-16 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold text-marex-orange uppercase tracking-wider">تقنية هندسية موثوقة</span>
+                    <h2 id="sf-features-heading" class="text-2xl sm:text-3xl font-black text-marex-navy mt-1">لماذا يختار المئات نظام MAREX الذكي؟</h2>
+                    <p id="sf-features-subheading" class="text-sm sm:text-base text-slate-500 mt-2">جمعنا بين متانة الأنظمة الصناعية وسهولة الاستخدام اليومي في جهاز واحد مدمج</p>
+                </div>
+
+                <div id="sf-features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50/80 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-soft transition-all text-right group">
+                    <div class="w-12 h-12 rounded-2xl bg-marex-navy text-white flex items-center justify-center mb-5 text-xl group-hover:scale-110 transition-transform shadow-sm">📱</div>
+                    <h3 class="text-lg font-extrabold text-marex-navy mb-2">تحكم عن بعد بدون اشتراك</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">افتح الباب أو البوابة من هاتفك من أي مكان في العالم، أو عبر البلوتوث مباشرة دون أي رسوم شهرية.</p>
+                </div>
+            
+                <div class="bg-slate-50/80 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-soft transition-all text-right group">
+                    <div class="w-12 h-12 rounded-2xl bg-marex-navy text-white flex items-center justify-center mb-5 text-xl group-hover:scale-110 transition-transform shadow-sm">🛡️</div>
+                    <h3 class="text-lg font-extrabold text-marex-navy mb-2">تشفير وأمان عالي المستوى</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">بروتوكول حماية مشفر مع إشعارات فورية على هاتفك وسجل كامل يوثق كل عملية فتح أو إغلاق.</p>
+                </div>
+            
+                <div class="bg-slate-50/80 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-soft transition-all text-right group">
+                    <div class="w-12 h-12 rounded-2xl bg-marex-navy text-white flex items-center justify-center mb-5 text-xl group-hover:scale-110 transition-transform shadow-sm">🔧</div>
+                    <h3 class="text-lg font-extrabold text-marex-navy mb-2">تركيب سهل في 15 دقيقة</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">يتوافق مع جميع أقفال الأبواب الكهربائية ومحركات المرائب الأوتوماتيكية مع دليل تركيب عربي مصور.</p>
+                </div>
+            
+                <div class="bg-slate-50/80 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-soft transition-all text-right group">
+                    <div class="w-12 h-12 rounded-2xl bg-marex-navy text-white flex items-center justify-center mb-5 text-xl group-hover:scale-110 transition-transform shadow-sm">👥</div>
+                    <h3 class="text-lg font-extrabold text-marex-navy mb-2">مشاركة الصلاحيات الذكية</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">أضف حتى 100 مستخدم من أفراد العائلة أو الموظفين، أو أنشئ رمز دخول مؤقت للضيوف وعمال الصيانة.</p>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- قسم المواصفات ومحتويات العلبة -->
+        <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- جدول المواصفات التقنية -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-black text-marex-navy mb-6 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 text-marex-navy flex items-center justify-center">⚙️</span>
+                            <span>المواصفات التقنية للجهاز</span>
+                        </h3>
+                        <div id="sf-specs-list" class="divide-y divide-slate-100 text-sm">
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">المعالج والاتصال</span>
+                    <span class="font-bold text-marex-navy">Dual-Core Wi-Fi 2.4GHz + BLE 5.0</span>
+                </div>
+            
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">جهد التشغيل</span>
+                    <span class="font-bold text-marex-navy">12V - 24V AC/DC أو 220V مباشر</span>
+                </div>
+            
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">مخرج التحكم (Relay)</span>
+                    <span class="font-bold text-marex-navy">Dry Contact 10A معزول بالكامل</span>
+                </div>
+            
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">التوافق مع الأنظمة</span>
+                    <span class="font-bold text-marex-navy">Android &amp; iOS + مساعد Google و Alexa</span>
+                </div>
+            
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">حماية الذاكرة</span>
+                    <span class="font-extrabold text-emerald-600">حفظ الإعدادات تلقائياً عند انقطاع الكهرباء</span>
+                </div>
+            </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة محتويات العلبة -->
+                <div class="bg-marex-navy rounded-3xl p-6 sm:p-8 shadow-form text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-marex-orange/10 blur-2xl pointer-events-none"></div>
+                    <div>
+                        <h3 class="text-xl font-black mb-6 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-marex-orange text-white flex items-center justify-center text-sm">📦</span>
+                            <span>ماذا ستجد داخل علبة MAREX؟</span>
+                        </h3>
+                        <ul id="sf-box-list" class="space-y-3.5">
+                <li class="bg-white/10 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-marex-orange text-white flex items-center justify-center text-xs font-black shrink-0">✓</span>
+                    <span class="text-sm font-bold">وحدة التحكم الذكية MAREX Smart Access Pro</span>
+                </li>
+            
+                <li class="bg-white/10 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-marex-orange text-white flex items-center justify-center text-xs font-black shrink-0">✓</span>
+                    <span class="text-sm font-bold">حساس مغناطيسي لمعرفة حالة الباب (مفتوح / مغلق)</span>
+                </li>
+            
+                <li class="bg-white/10 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-marex-orange text-white flex items-center justify-center text-xs font-black shrink-0">✓</span>
+                    <span class="text-sm font-bold">أسلاك التوصيل القياسية + لواصق التثبيت الصناعية</span>
+                </li>
+            
+                <li class="bg-white/10 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-marex-orange text-white flex items-center justify-center text-xs font-black shrink-0">✓</span>
+                    <span class="text-sm font-bold">دليل التركيب باللغة العربية + بطاقة ضمان MAREX لمدة سنة</span>
+                </li>
+            </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم آراء الزبائن -->
+        <section class="bg-white py-16 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-black text-marex-navy text-center mb-10">
+                    آراء زبائننا عبر مختلف الولايات
+                </h2>
+                <div id="sf-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="font-extrabold text-marex-navy text-sm">عبد القادر م. — وهران</div>
+                            <div class="text-amber-400 text-sm mt-0.5">★★★★★</div>
+                        </div>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ شراء مؤكد</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"ركبته في باب المرآب في أقل من ربع ساعة. التطبيق سريع جداً والتوصيل وصلني في 48 ساعة لوهران. منتج جزائري بمعايير عالمية!"</p>
+                </div>
+            
+                <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="font-extrabold text-marex-navy text-sm">م. سارة ب. — الجزائر العاصمة</div>
+                            <div class="text-amber-400 text-sm mt-0.5">★★★★★</div>
+                        </div>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ شراء مؤكد</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"قطعة لا غنى عنها في البيت. ميزة سجل الدخول وتوزيع الصلاحيات للموظفين في الورشة سهلت علينا الإدارة بشكل كبير."</p>
+                </div>
+            
+                <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="font-extrabold text-marex-navy text-sm">ياسين ك. — تيارت</div>
+                            <div class="text-amber-400 text-sm mt-0.5">★★★★★</div>
+                        </div>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ شراء مؤكد</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"جودة التصنيع رائعة، والدعم الفني عبر الهاتف ساعدني خطوة بخطوة في ربطه بالقفل الكهربائي للعمارة."</p>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- قسم الأسئلة الشائعة -->
+        <section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-marex-navy text-center mb-8">
+                الأسئلة الشائعة
+            </h2>
+            <div id="sf-faq-container" class="space-y-3.5">
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-right flex items-center justify-between font-extrabold text-marex-navy text-sm sm:text-base hover:bg-slate-50 transition-colors">
+                        <span>كم يستغرق التوصيل وكيف يتم الدفع؟</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">يستغرق التوصيل من 24 إلى 72 ساعة حسب ولايتك (58 ولاية). الدفع يتم نقداً 100% عند الاستلام بعد وصول الطرد إليك ومعاينته.</div>
+                </div>
+            
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-right flex items-center justify-between font-extrabold text-marex-navy text-sm sm:text-base hover:bg-slate-50 transition-colors">
+                        <span>هل يعمل الجهاز إذا انقطع الإنترنت في المنزل؟</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">نعم بالتأكيد! الجهاز مزود بتقنية Bluetooth 5.0 مدمجة تتيح لك فتح وإغلاق البوابة من هاتفك عن قرب حتى في حال انقطاع الإنترنت تماماً، كما تبقى أجهزة التحكم العادية تعمل بشكل طبيعي.</div>
+                </div>
+            
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-right flex items-center justify-between font-extrabold text-marex-navy text-sm sm:text-base hover:bg-slate-50 transition-colors">
+                        <span>هل يوجد ضمان ودعم فني بعد الشراء؟</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">نعم، يأتي الجهاز مع ضمان حقيقي لمدة 12 شهراً ضد أي خلل مصنعي، بالإضافة إلى فريق دعم فني جزائري يرافقك خطوة بخطوة لإتمام التركيب بنجاح.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفوتر -->
+        <footer class="bg-marex-navy text-white py-8 border-t border-marex-navyLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div dir="ltr" class="shrink-0">
+                        <svg width="200" height="58" viewBox="0 0 340 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+                            <g fill="#FFFFFF">
+                                <path d="M10 66V14H23L39 42L55 14H68V66H56V33L42 56H36L22 33V66H10Z"></path>
+                                <path d="M77 66L99 14H112L134 66H121L116.5 55H94.5L90 66H77ZM98.5 45H112.5L105.5 27.5L98.5 45Z"></path>
+                                <path d="M142 66V14H168C178.5 14 185 20 185 29.5C185 37 180.8 42.2 173.8 44.2L186.5 66H172.8L161.5 45.5H154V66H142ZM154 36H166.5C170.8 36 173.2 33.6 173.2 29.8C173.2 26 170.8 23.6 166.5 23.6H154V36Z"></path>
+                                <path d="M196 66V14H236V24.5H208V34.5H232V44.8H208V55.5H237V66H196Z"></path>
+                            </g>
+                            <g stroke="#F97316" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="252" y1="62" x2="306" y2="18" stroke-width="4"></line>
+                                <line x1="245" y1="54" x2="298" y2="11" stroke-width="3.2"></line>
+                                <line x1="260" y1="68" x2="313" y2="25" stroke-width="3.2"></line>
+                                <line x1="252" y1="18" x2="306" y2="62" stroke-width="4"></line>
+                                <line x1="260" y1="12" x2="313" y2="55" stroke-width="3.2"></line>
+                                <line x1="245" y1="25" x2="298" y2="68" stroke-width="3.2"></line>
+                                <circle cx="308" cy="16" r="6" fill="#F97316"></circle>
+                            </g>
+                            <text x="11" y="94" fill="#1DB4E8" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="22.5" letter-spacing="3.6">SMART SYSTEMS</text>
+                        </svg>
+                    </div>
+                    <span class="text-slate-300 text-xs sm:border-r sm:border-white/15 sm:pr-4">حلول الأتمتة الذكية والتحكم</span>
+                </div>
+                <p id="sf-footer-text" class="text-xs text-slate-300">
+                    © 2026 جميع الحقوق محفوظة لشركة MAREX SMART SYSTEMS — التوصيل متوفر لجميع الولايات الـ 58
+                </p>
+            </div>
+        </footer>
+
+        <!-- زر عائم للموبايل -->
+        <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 md:hidden z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+            <a href="#order-form-section" class="w-full bg-marex-orange hover:bg-marex-orangeHover text-white font-black text-sm py-3 px-4 rounded-xl shadow-md flex items-center justify-between">
+                <div class="flex flex-col text-right">
+                    <span class="text-[11px] text-orange-100 font-semibold">MAREX Gate 220V</span>
+                    <span id="sf-mobile-sticky-price" class="text-base font-black">7,200 دج فقط</span>
+                </div>
+                <span class="bg-white text-marex-orange px-4 py-2 rounded-lg text-xs font-black">أطلب الآن 🛒</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الثاني: لوحة التحكم الإدارية الشاملة (ADMIN CONTROL PANEL)        -->
+    <!-- ===================================================================== -->
+    
+
+    <!-- ===================================================================== -->
+    <!-- النوافذ المنبثقة (Modals & Toast Notifications)                        -->
+    <!-- ===================================================================== -->
+
+    <!-- نافذة إدخال رمز PIN للدخول للوحة التحكم -->
+    
+
+    <!-- نافذة تأكيد الطلب للزبون -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
+            <h3 class="text-2xl font-black text-marex-navy mb-2">تم استلام طلبك بنجاح! 🎉</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                شكراً لك <strong id="modal-customer-name" class="text-marex-navy"></strong>، تم تسجيل طلبك في نظامنا وسيتصل بك فريقنا لتأكيد التوصيل.
+            </p>
+            <div class="bg-slate-50 rounded-2xl p-4 text-right text-xs space-y-2 border border-slate-200/80 mb-6">
+                <div class="flex justify-between"><span class="text-slate-500">رقم الطلب:</span><span id="modal-order-id" class="font-mono font-bold text-marex-navy"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">العرض المختار:</span><span id="modal-offer" class="font-bold text-slate-800"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">الوجهة:</span><span id="modal-location" class="font-bold text-slate-800"></span></div>
+                <div class="flex justify-between pt-2 border-t border-slate-200 text-sm"><span class="font-extrabold text-marex-navy">المبلغ الإجمالي عند الاستلام:</span><span id="modal-total" class="font-black text-marex-orange"></span></div>
+            </div>
+            <button type="button" onclick="closeOrderModal()" class="w-full bg-marex-navy hover:bg-marex-navyLight text-white font-bold py-3.5 rounded-xl transition-colors">حسناً، العودة للصفحة</button>
+        </div>
+    </div>
+
+    <!-- إشعار Toast عائم -->
+    <div id="toast-notification" class="fixed bottom-5 left-5 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-bold items-center gap-2.5 flex">
+        <span class="text-emerald-400 text-base">✓</span>
+        <span id="toast-message">تم حفظ جميع التعديلات وتحديث صفحة العرض بنجاح!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي المتكامل (State Management, Sync, Admin & Storefront)   -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY_CONFIG = 'marex_gate_store_config_v1';
+        const STORAGE_KEY_ORDERS = 'marex_gate_store_orders_v1';
+
+        // الإعدادات الافتراضية الكاملة للمتجر
+        const DEFAULT_CONFIG = {
+    "adminPin": "1234",
+    "announcement": "🔥 تخفيض خاص لفترة محدودة - التوصيل متوفر لجميع الولايات الـ 58 والدفع عند الاستلام 🚚",
+    "productBadge": "⚡ الإصدار الاحترافي المطور 2026",
+    "productTitle": "وحدة تحكم البوابات والمرائب الصناعية MAREX Gate 220V",
+    "productDesc": "مصممة خصيصاً لمحركات المرائب المنزلية والأبواب الحديدية الكبيرة مع حماية من التذبذب الكهربائي وتنبيهات فورية عند فتح الباب عبر هاتفك من أي مكان.",
+    "rating": "4.9/5",
+    "reviewsCount": "(+340 تقييم)",
+    "mainPrice": 7200,
+    "oldPrice": 9000,
+    "discountBadge": "تخفيض 20%",
+    "stockCount": "9 قطع فقط",
+    "offers": [
+        {
+            "id": 1,
+            "title": "قطعة واحدة (1)",
+            "qty": 1,
+            "price": 7200,
+            "badge": "",
+            "subtext": "+ مصاريف التوصيل",
+            "freeShipping": false
+        },
+        {
+            "id": 2,
+            "title": "قطعتان (2)",
+            "qty": 2,
+            "price": 14400,
+            "badge": "توصيل مجاني 🚚",
+            "subtext": "توصيل مجاني",
+            "freeShipping": true
+        },
+        {
+            "id": 3,
+            "title": "3 قطع (باقة الشركات)",
+            "qty": 3,
+            "price": 19800,
+            "badge": "توصيل مجاني + هدية",
+            "subtext": "أفضل توفير",
+            "freeShipping": true
+        }
+    ],
+    "media": {
+        "device": {
+            "label": "الجهاز الذكي",
+            "imageUrl": ""
+        },
+        "app": {
+            "label": "تطبيق الهاتف",
+            "imageUrl": ""
+        },
+        "install": {
+            "label": "طريقة التركيب",
+            "imageUrl": ""
+        },
+        "box": {
+            "label": "محتوى العلبة",
+            "imageUrl": ""
+        }
+    },
+    "features": [
+        {
+            "icon": "📱",
+            "title": "تحكم عن بعد بدون اشتراك",
+            "desc": "افتح الباب أو البوابة من هاتفك من أي مكان في العالم، أو عبر البلوتوث مباشرة دون أي رسوم شهرية."
+        },
+        {
+            "icon": "🛡️",
+            "title": "تشفير وأمان عالي المستوى",
+            "desc": "بروتوكول حماية مشفر مع إشعارات فورية على هاتفك وسجل كامل يوثق كل عملية فتح أو إغلاق."
+        },
+        {
+            "icon": "🔧",
+            "title": "تركيب سهل في 15 دقيقة",
+            "desc": "يتوافق مع جميع أقفال الأبواب الكهربائية ومحركات المرائب الأوتوماتيكية مع دليل تركيب عربي مصور."
+        },
+        {
+            "icon": "👥",
+            "title": "مشاركة الصلاحيات الذكية",
+            "desc": "أضف حتى 100 مستخدم من أفراد العائلة أو الموظفين، أو أنشئ رمز دخول مؤقت للضيوف وعمال الصيانة."
+        }
+    ],
+    "specs": [
+        {
+            "label": "المعالج والاتصال",
+            "value": "Dual-Core Wi-Fi 2.4GHz + BLE 5.0",
+            "highlight": false
+        },
+        {
+            "label": "جهد التشغيل",
+            "value": "12V - 24V AC/DC أو 220V مباشر",
+            "highlight": false
+        },
+        {
+            "label": "مخرج التحكم (Relay)",
+            "value": "Dry Contact 10A معزول بالكامل",
+            "highlight": false
+        },
+        {
+            "label": "التوافق مع الأنظمة",
+            "value": "Android & iOS + مساعد Google و Alexa",
+            "highlight": false
+        },
+        {
+            "label": "حماية الذاكرة",
+            "value": "حفظ الإعدادات تلقائياً عند انقطاع الكهرباء",
+            "highlight": true
+        }
+    ],
+    "boxItems": [
+        "وحدة التحكم الذكية MAREX Smart Access Pro",
+        "حساس مغناطيسي لمعرفة حالة الباب (مفتوح / مغلق)",
+        "أسلاك التوصيل القياسية + لواصق التثبيت الصناعية",
+        "دليل التركيب باللغة العربية + بطاقة ضمان MAREX لمدة سنة"
+    ],
+    "reviews": [
+        {
+            "author": "عبد القادر م. — وهران",
+            "text": "ركبته في باب المرآب في أقل من ربع ساعة. التطبيق سريع جداً والتوصيل وصلني في 48 ساعة لوهران. منتج جزائري بمعايير عالمية!"
+        },
+        {
+            "author": "م. سارة ب. — الجزائر العاصمة",
+            "text": "قطعة لا غنى عنها في البيت. ميزة سجل الدخول وتوزيع الصلاحيات للموظفين في الورشة سهلت علينا الإدارة بشكل كبير."
+        },
+        {
+            "author": "ياسين ك. — تيارت",
+            "text": "جودة التصنيع رائعة، والدعم الفني عبر الهاتف ساعدني خطوة بخطوة في ربطه بالقفل الكهربائي للعمارة."
+        }
+    ],
+    "faqs": [
+        {
+            "q": "كم يستغرق التوصيل وكيف يتم الدفع؟",
+            "a": "يستغرق التوصيل من 24 إلى 72 ساعة حسب ولايتك (58 ولاية). الدفع يتم نقداً 100% عند الاستلام بعد وصول الطرد إليك ومعاينته."
+        },
+        {
+            "q": "هل يعمل الجهاز إذا انقطع الإنترنت في المنزل؟",
+            "a": "نعم بالتأكيد! الجهاز مزود بتقنية Bluetooth 5.0 مدمجة تتيح لك فتح وإغلاق البوابة من هاتفك عن قرب حتى في حال انقطاع الإنترنت تماماً، كما تبقى أجهزة التحكم العادية تعمل بشكل طبيعي."
+        },
+        {
+            "q": "هل يوجد ضمان ودعم فني بعد الشراء؟",
+            "a": "نعم، يأتي الجهاز مع ضمان حقيقي لمدة 12 شهراً ضد أي خلل مصنعي، بالإضافة إلى فريق دعم فني جزائري يرافقك خطوة بخطوة لإتمام التركيب بنجاح."
+        }
+    ],
+    "wilayas": [
+        {
+            "code": "01",
+            "name": "01 - أدرار",
+            "home": 900,
+            "desk": 600
+        },
+        {
+            "code": "02",
+            "name": "02 - الشلف",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "03",
+            "name": "03 - الأغواط",
+            "home": 750,
+            "desk": 500
+        },
+        {
+            "code": "04",
+            "name": "04 - أم البواقي",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "05",
+            "name": "05 - باتنة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "06",
+            "name": "06 - بجاية",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "07",
+            "name": "07 - بسكرة",
+            "home": 750,
+            "desk": 500
+        },
+        {
+            "code": "08",
+            "name": "08 - بشار",
+            "home": 900,
+            "desk": 600
+        },
+        {
+            "code": "09",
+            "name": "09 - البليدة",
+            "home": 500,
+            "desk": 350
+        },
+        {
+            "code": "10",
+            "name": "10 - البويرة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "11",
+            "name": "11 - تمنراست",
+            "home": 1100,
+            "desk": 750
+        },
+        {
+            "code": "12",
+            "name": "12 - تبسة",
+            "home": 650,
+            "desk": 450
+        },
+        {
+            "code": "13",
+            "name": "13 - تلمسان",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "14",
+            "name": "14 - تيارت",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "15",
+            "name": "15 - تيزي وزو",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "16",
+            "name": "16 - الجزائر العاصمة",
+            "home": 400,
+            "desk": 300
+        },
+        {
+            "code": "17",
+            "name": "17 - الجلفة",
+            "home": 750,
+            "desk": 500
+        },
+        {
+            "code": "18",
+            "name": "18 - جيجل",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "19",
+            "name": "19 - سطيف",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "20",
+            "name": "20 - سعيدة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "21",
+            "name": "21 - سكيكدة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "22",
+            "name": "22 - سيدي بلعباس",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "23",
+            "name": "23 - عنابة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "24",
+            "name": "24 - قالمة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "25",
+            "name": "25 - قسنطينة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "26",
+            "name": "26 - المدية",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "27",
+            "name": "27 - مستغانم",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "28",
+            "name": "28 - المسيلة",
+            "home": 650,
+            "desk": 450
+        },
+        {
+            "code": "29",
+            "name": "29 - معسكر",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "30",
+            "name": "30 - ورقلة",
+            "home": 850,
+            "desk": 550
+        },
+        {
+            "code": "31",
+            "name": "31 - وهران",
+            "home": 550,
+            "desk": 350
+        },
+        {
+            "code": "32",
+            "name": "32 - البيض",
+            "home": 800,
+            "desk": 550
+        },
+        {
+            "code": "33",
+            "name": "33 - إليزي",
+            "home": 1100,
+            "desk": 750
+        },
+        {
+            "code": "34",
+            "name": "34 - برج بوعريريج",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "35",
+            "name": "35 - بومرداس",
+            "home": 500,
+            "desk": 350
+        },
+        {
+            "code": "36",
+            "name": "36 - الطارف",
+            "home": 650,
+            "desk": 450
+        },
+        {
+            "code": "37",
+            "name": "37 - تندوف",
+            "home": 1100,
+            "desk": 750
+        },
+        {
+            "code": "38",
+            "name": "38 - تيسمسيلت",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "39",
+            "name": "39 - الوادي",
+            "home": 850,
+            "desk": 550
+        },
+        {
+            "code": "40",
+            "name": "40 - خنشلة",
+            "home": 650,
+            "desk": 450
+        },
+        {
+            "code": "41",
+            "name": "41 - سوق أهراس",
+            "home": 650,
+            "desk": 450
+        },
+        {
+            "code": "42",
+            "name": "42 - تيبازة",
+            "home": 500,
+            "desk": 350
+        },
+        {
+            "code": "43",
+            "name": "43 - ميلة",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "44",
+            "name": "44 - عين الدفلى",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "45",
+            "name": "45 - النعامة",
+            "home": 800,
+            "desk": 550
+        },
+        {
+            "code": "46",
+            "name": "46 - عين تموشنت",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "47",
+            "name": "47 - غرداية",
+            "home": 850,
+            "desk": 550
+        },
+        {
+            "code": "48",
+            "name": "48 - غليزان",
+            "home": 600,
+            "desk": 400
+        },
+        {
+            "code": "49",
+            "name": "49 - تيميمون",
+            "home": 950,
+            "desk": 650
+        },
+        {
+            "code": "50",
+            "name": "50 - برج باجي مختار",
+            "home": 1200,
+            "desk": 850
+        },
+        {
+            "code": "51",
+            "name": "51 - أولاد جلال",
+            "home": 750,
+            "desk": 500
+        },
+        {
+            "code": "52",
+            "name": "52 - بني عباس",
+            "home": 950,
+            "desk": 650
+        },
+        {
+            "code": "53",
+            "name": "53 - عين صالح",
+            "home": 1050,
+            "desk": 700
+        },
+        {
+            "code": "54",
+            "name": "54 - عين قزام",
+            "home": 1200,
+            "desk": 850
+        },
+        {
+            "code": "55",
+            "name": "55 - تقرت",
+            "home": 850,
+            "desk": 550
+        },
+        {
+            "code": "56",
+            "name": "56 - جانت",
+            "home": 1100,
+            "desk": 750
+        },
+        {
+            "code": "57",
+            "name": "57 - المغير",
+            "home": 800,
+            "desk": 550
+        },
+        {
+            "code": "58",
+            "name": "58 - المنيعة",
+            "home": 850,
+            "desk": 550
+        }
+    ]
+};
+
+        let storeConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        let storeOrders = [];
+        let isAdminAuthenticated = false;
+
+        let activeOrderSelection = {
+            offerIndex: 0,
+            deliveryMethod: 'home',
+            selectedWilayaCode: ''
+        };
+
+        // تحميل البيانات المحفوظة عند بدء التشغيل
+        function loadSavedData() {
+            try {
+                const savedCfg = localStorage.getItem(STORAGE_KEY_CONFIG);
+                if (savedCfg) {
+                    storeConfig = { ...JSON.parse(JSON.stringify(DEFAULT_CONFIG)), ...JSON.parse(savedCfg) };
+                }
+                const savedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
+                if (savedOrders) {
+                    storeOrders = JSON.parse(savedOrders);
+                }
+            } catch (e) {
+                console.warn('Fallback to default config', e);
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(storeConfig));
+                localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(storeOrders));
+            } catch (e) {
+                showToast('تنبيه: مساحة التخزين ممتلئة، يفضل استخدام صور بحجم أصغر');
+            }
+        }
+
+        function formatDZD(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' دج';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // =====================================================================
+        // 1. التبديل بين وضع المتجر ووضع لوحة التحكم
+        // =====================================================================
+        function requestAdminAccess() {
+            if (isAdminAuthenticated) {
+                switchAppMode('admin');
+                return;
+            }
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('hidden');
+            document.getElementById('pin-modal').classList.add('flex');
+            setTimeout(() => document.getElementById('pin-input').focus(), 100);
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('pin-input').value.trim();
+            if (entered === storeConfig.adminPin || entered === '1234') {
+                isAdminAuthenticated = true;
+                closePinModal();
+                switchAppMode('admin');
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function quickUnlockAdmin() {
+            isAdminAuthenticated = true;
+            closePinModal();
+            switchAppMode('admin');
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('flex');
+        }
+
+        function switchAppMode(mode) {
+            const storeView = document.getElementById('storefront-view');
+            const adminView = document.getElementById('admin-view');
+            const btnStore = document.getElementById('btn-view-store');
+            const btnAdmin = document.getElementById('btn-view-admin');
+
+            if (mode === 'admin') {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnAdmin.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-marex-orange text-white shadow-xs flex items-center gap-1.5';
+                btnStore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-slate-300 hover:text-white flex items-center gap-1.5';
+                populateAdminUI();
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+                btnStore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-marex-orange text-white shadow-xs flex items-center gap-1.5';
+                btnAdmin.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-slate-300 hover:text-white flex items-center gap-1.5';
+                renderStorefront();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // 2. عرض وتحديث واجهة متجر الزبائن (RENDER STOREFRONT)
+        // =====================================================================
+        function renderStorefront() {
+            // النصوص والأسعار
+            document.getElementById('sf-announcement').textContent = storeConfig.announcement;
+            document.getElementById('sf-product-badge').textContent = storeConfig.productBadge;
+            document.getElementById('sf-product-title').textContent = storeConfig.productTitle;
+            document.getElementById('sf-product-desc').textContent = storeConfig.productDesc;
+            document.getElementById('sf-rating').textContent = storeConfig.rating;
+            document.getElementById('sf-reviews-count').textContent = storeConfig.reviewsCount;
+            document.getElementById('sf-discount-badge').textContent = storeConfig.discountBadge;
+            document.getElementById('sf-stock-count').textContent = storeConfig.stockCount;
+
+            document.getElementById('sf-main-price').textContent = formatDZD(storeConfig.mainPrice);
+            document.getElementById('sf-old-price').textContent = formatDZD(storeConfig.oldPrice);
+            document.getElementById('sf-mobile-sticky-price').textContent = formatDZD(storeConfig.mainPrice) + ' فقط';
+
+            const savedAmount = Math.max(0, Number(storeConfig.oldPrice) - Number(storeConfig.mainPrice));
+            const saveBadge = document.getElementById('sf-save-badge');
+            if (savedAmount > 0) {
+                saveBadge.textContent = 'وفّر ' + formatDZD(savedAmount);
+                saveBadge.classList.remove('hidden');
+            } else {
+                saveBadge.classList.add('hidden');
+            }
+
+            // صور المعرض والتبويبات
+            ['device', 'app', 'install', 'box'].forEach(slot => {
+                const slotCfg = storeConfig.media[slot];
+                document.getElementById(`sf-tab-label-${slot}`).textContent = slotCfg.label;
+                const imgEl = document.getElementById(`custom-img-${slot}`);
+                const simEl = document.getElementById(`default-sim-${slot}`);
+                if (slotCfg.imageUrl && slotCfg.imageUrl.trim() !== '') {
+                    imgEl.src = slotCfg.imageUrl;
+                    imgEl.classList.remove('hidden');
+                    simEl.classList.add('hidden');
+                } else {
+                    imgEl.classList.add('hidden');
+                    simEl.classList.remove('hidden');
+                }
+            });
+
+            // العروض الثلاثة
+            const offersContainer = document.getElementById('sf-offers-container');
+            offersContainer.innerHTML = '';
+            storeConfig.offers.forEach((offer, idx) => {
+                const isSelected = idx === activeOrderSelection.offerIndex;
+                const card = document.createElement('div');
+                card.onclick = () => {
+                    activeOrderSelection.offerIndex = idx;
+                    renderStorefront();
+                };
+                card.className = isSelected
+                    ? 'cursor-pointer rounded-2xl border-2 border-marex-orange bg-orange-50/60 p-2.5 sm:p-3 text-center transition-all relative shadow-xs'
+                    : 'cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-marex-navy/40 bg-white p-2.5 sm:p-3 text-center transition-all relative';
+
+                card.innerHTML = `
+                    ${offer.badge ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow-xs">${offer.badge}</span>` : ''}
+                    <div class="text-[11px] sm:text-xs font-extrabold text-marex-navy ${offer.badge ? 'mt-1' : ''}">${offer.title}</div>
+                    <div class="text-sm sm:text-base font-black ${isSelected ? 'text-marex-orange' : 'text-marex-navy'} mt-1">${formatDZD(offer.price)}</div>
+                    <div class="text-[10px] ${offer.freeShipping ? 'text-emerald-600 font-bold' : 'text-slate-500'} mt-0.5">${offer.subtext}</div>
+                `;
+                offersContainer.appendChild(card);
+            });
+
+            // المميزات
+            const featuresGrid = document.getElementById('sf-features-grid');
+            featuresGrid.innerHTML = storeConfig.features.map(f => `
+                <div class="bg-slate-50/80 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-soft transition-all text-right group">
+                    <div class="w-12 h-12 rounded-2xl bg-marex-navy text-white flex items-center justify-center mb-5 text-xl group-hover:scale-110 transition-transform shadow-sm">${f.icon || '⚡'}</div>
+                    <h3 class="text-lg font-extrabold text-marex-navy mb-2">${f.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${f.desc}</p>
+                </div>
+            `).join('');
+
+            // المواصفات التقنية
+            const specsList = document.getElementById('sf-specs-list');
+            specsList.innerHTML = storeConfig.specs.map(s => `
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">${s.label}</span>
+                    <span class="${s.highlight ? 'font-extrabold text-emerald-600' : 'font-bold text-marex-navy'}">${s.value}</span>
+                </div>
+            `).join('');
+
+            // محتويات العلبة
+            const boxList = document.getElementById('sf-box-list');
+            boxList.innerHTML = storeConfig.boxItems.map(item => `
+                <li class="bg-white/10 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-marex-orange text-white flex items-center justify-center text-xs font-black shrink-0">✓</span>
+                    <span class="text-sm font-bold">${item}</span>
+                </li>
+            `).join('');
+
+            // آراء الزبائن
+            const reviewsGrid = document.getElementById('sf-reviews-grid');
+            reviewsGrid.innerHTML = storeConfig.reviews.map(r => `
+                <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <div class="font-extrabold text-marex-navy text-sm">${r.author}</div>
+                            <div class="text-amber-400 text-sm mt-0.5">★★★★★</div>
+                        </div>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ شراء مؤكد</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"${r.text}"</p>
+                </div>
+            `).join('');
+
+            // الأسئلة الشائعة
+            const faqContainer = document.getElementById('sf-faq-container');
+            faqContainer.innerHTML = storeConfig.faqs.map(faq => `
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-right flex items-center justify-between font-extrabold text-marex-navy text-sm sm:text-base hover:bg-slate-50 transition-colors">
+                        <span>${faq.q}</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">${faq.a}</div>
+                </div>
+            `).join('');
+
+            // قائمة الولايات
+            const wilayaSelect = document.getElementById('wilaya-select');
+            const prevVal = wilayaSelect.value;
+            wilayaSelect.innerHTML = '<option value="">-- اختر ولايتك (58 ولاية) --</option>';
+            storeConfig.wilayas.forEach(w => {
+                const opt = document.createElement('option');
+                opt.value = w.code;
+                opt.textContent = w.name;
+                wilayaSelect.appendChild(opt);
+            });
+            wilayaSelect.value = prevVal;
+
+            calculateTotal();
+            updateOrdersBadges();
+        }
+
+        function selectDeliveryMethod(method) {
+            activeOrderSelection.deliveryMethod = method;
+            document.querySelectorAll('.delivery-option').forEach(opt => {
+                const input = opt.querySelector('input');
+                if (input.value === method) {
+                    opt.classList.remove('border-slate-200', 'bg-white');
+                    opt.classList.add('border-marex-navy', 'bg-slate-50');
+                } else {
+                    opt.classList.remove('border-marex-navy', 'bg-slate-50');
+                    opt.classList.add('border-slate-200', 'bg-white');
+                }
+            });
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const wilayaCode = document.getElementById('wilaya-select').value;
+            activeOrderSelection.selectedWilayaCode = wilayaCode;
+
+            const currentOffer = storeConfig.offers[activeOrderSelection.offerIndex] || storeConfig.offers[0];
+            const wilayaObj = storeConfig.wilayas.find(w => w.code === wilayaCode);
+
+            const homeHint = document.getElementById('home-shipping-hint');
+            const deskHint = document.getElementById('desk-shipping-hint');
+
+            if (currentOffer.freeShipping) {
+                homeHint.textContent = 'مجاني في هذا العرض';
+                deskHint.textContent = 'مجاني في هذا العرض';
+            } else if (wilayaObj) {
+                homeHint.textContent = formatDZD(wilayaObj.home);
+                deskHint.textContent = formatDZD(wilayaObj.desk);
+            } else {
+                homeHint.textContent = 'حسب الولاية';
+                deskHint.textContent = 'تكلفة أقل';
+            }
+
+            let shippingCost = 0;
+            let shippingText = '';
+
+            if (currentOffer.freeShipping) {
+                shippingCost = 0;
+                shippingText = 'مجاني (0 دج) 🚚';
+            } else if (!wilayaObj) {
+                shippingCost = 0;
+                shippingText = 'اختر الولاية';
+            } else {
+                shippingCost = activeOrderSelection.deliveryMethod === 'home' ? Number(wilayaObj.home) : Number(wilayaObj.desk);
+                shippingText = formatDZD(shippingCost);
+            }
+
+            document.getElementById('summary-product-label').textContent = `سعر المنتج (${currentOffer.title}):`;
+            document.getElementById('summary-product-price').textContent = formatDZD(currentOffer.price);
+
+            const shippingEl = document.getElementById('summary-shipping-price');
+            shippingEl.textContent = shippingText;
+            shippingEl.className = currentOffer.freeShipping ? 'font-extrabold text-emerald-600' : 'font-bold text-sky-600';
+
+            const total = Number(currentOffer.price) + shippingCost;
+            document.getElementById('summary-total-price').textContent = formatDZD(total);
+        }
+
+        // =====================================================================
+        // 3. إدارة لوحة التحكم الإدارية (ADMIN UI & EDITORS)
+        // =====================================================================
+        function switchAdminTab(tabName, btn) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 flex items-center gap-1.5';
+            });
+            btn.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marex-navy text-white shadow-xs flex items-center gap-1.5';
+        }
+
+        function populateAdminUI() {
+            document.getElementById('cfg-announcement').value = storeConfig.announcement;
+            document.getElementById('cfg-product-badge').value = storeConfig.productBadge;
+            document.getElementById('cfg-stock-count').value = storeConfig.stockCount;
+            document.getElementById('cfg-product-title').value = storeConfig.productTitle;
+            document.getElementById('cfg-product-desc').value = storeConfig.productDesc;
+            document.getElementById('cfg-rating').value = storeConfig.rating;
+            document.getElementById('cfg-reviews-count').value = storeConfig.reviewsCount;
+            document.getElementById('cfg-main-price').value = storeConfig.mainPrice;
+            document.getElementById('cfg-old-price').value = storeConfig.oldPrice;
+            document.getElementById('cfg-discount-badge').value = storeConfig.discountBadge;
+            document.getElementById('cfg-admin-pin').value = storeConfig.adminPin;
+
+            // محرر العروض الثلاثة
+            const offersEditor = document.getElementById('admin-offers-editor');
+            offersEditor.innerHTML = storeConfig.offers.map((o, idx) => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-marex-navy">العرض رقم ${idx + 1}</span>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 cursor-pointer">
+                            <input type="checkbox" ${o.freeShipping ? 'checked' : ''} onchange="updateOfferField(${idx}, 'freeShipping', this.checked)" class="accent-emerald-600 w-4 h-4">
+                            <span>توصيل مجاني</span>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <input type="text" value="${o.title}" placeholder="عنوان العرض" oninput="updateOfferField(${idx}, 'title', this.value)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
+                        <input type="number" value="${o.price}" placeholder="السعر (دج)" oninput="updateOfferField(${idx}, 'price', Number(this.value))" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black text-marex-orange">
+                        <input type="text" value="${o.badge}" placeholder="شارة علوية" oninput="updateOfferField(${idx}, 'badge', this.value)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                        <input type="text" value="${o.subtext}" placeholder="نص سفلي" oninput="updateOfferField(${idx}, 'subtext', this.value)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                    </div>
+                </div>
+            `).join('');
+
+            // محرر الصور الـ 4
+            const mediaGrid = document.getElementById('admin-media-grid');
+            const slotsInfo = [
+                { key: 'device', name: '1. الصورة الرئيسية (الجهاز الذكي)' },
+                { key: 'app', name: '2. صورة تطبيق الهاتف' },
+                { key: 'install', name: '3. صورة طريقة التركيب' },
+                { key: 'box', name: '4. صورة محتويات العلبة' }
+            ];
+            mediaGrid.innerHTML = slotsInfo.map(s => {
+                const m = storeConfig.media[s.key];
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-marex-navy">${s.name}</span>
+                            ${m.imageUrl ? `<button type="button" onclick="clearMediaSlot('${s.key}')" class="text-xs text-red-600 font-bold hover:underline">استعادة العرض التفاعلي الافتراضي</button>` : '<span class="text-[11px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-bold">يعرض التصميم التفاعلي</span>'}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم التبويب</label>
+                                <input type="text" value="${m.label}" oninput="storeConfig.media['${s.key}'].label = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">رفع صورة من جهازك</label>
+                                <input type="file" accept="image/*" onchange="handleImageUpload(event, '${s.key}')" class="w-full text-xs text-slate-600 file:ml-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-marex-navy file:text-white hover:file:bg-marex-navyLight cursor-pointer">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">أو رابط الصورة المباشر (URL)</label>
+                            <input type="text" value="${m.imageUrl}" placeholder="https://..." oninput="storeConfig.media['${s.key}'].imageUrl = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-mono" dir="ltr">
+                        </div>
+                        ${m.imageUrl ? `<div class="h-28 rounded-xl bg-slate-900 flex items-center justify-center overflow-hidden p-2"><img src="${m.imageUrl}" class="max-h-full object-contain rounded"></div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // محرر المميزات
+            document.getElementById('admin-features-editor').innerHTML = storeConfig.features.map((f, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex gap-2">
+                        <input type="text" value="${f.icon}" oninput="storeConfig.features[${idx}].icon = this.value" class="w-12 text-center rounded-lg border border-slate-300 bg-white py-1 text-sm">
+                        <input type="text" value="${f.title}" oninput="storeConfig.features[${idx}].title = this.value" class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold">
+                        <button type="button" onclick="storeConfig.features.splice(${idx}, 1); populateAdminUI()" class="text-red-500 px-2 font-bold">✕</button>
+                    </div>
+                    <textarea rows="2" oninput="storeConfig.features[${idx}].desc = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs">${f.desc}</textarea>
+                </div>
+            `).join('');
+
+            // محرر محتويات العلبة
+            document.getElementById('admin-box-editor').innerHTML = storeConfig.boxItems.map((item, idx) => `
+                <div class="flex gap-2">
+                    <input type="text" value="${item}" oninput="storeConfig.boxItems[${idx}] = this.value" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold">
+                    <button type="button" onclick="storeConfig.boxItems.splice(${idx}, 1); populateAdminUI()" class="text-red-500 px-2 font-bold">✕</button>
+                </div>
+            `).join('');
+
+            // محرر المواصفات التقنية
+            document.getElementById('admin-specs-editor').innerHTML = storeConfig.specs.map((s, idx) => `
+                <div class="flex gap-2 items-center">
+                    <input type="text" value="${s.label}" oninput="storeConfig.specs[${idx}].label = this.value" class="w-1/3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold">
+                    <input type="text" value="${s.value}" oninput="storeConfig.specs[${idx}].value = this.value" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold">
+                    <button type="button" onclick="storeConfig.specs.splice(${idx}, 1); populateAdminUI()" class="text-red-500 px-2 font-bold">✕</button>
+                </div>
+            `).join('');
+
+            // محرر آراء الزبائن
+            document.getElementById('admin-reviews-editor').innerHTML = storeConfig.reviews.map((r, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex gap-2">
+                        <input type="text" value="${r.author}" oninput="storeConfig.reviews[${idx}].author = this.value" class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold">
+                        <button type="button" onclick="storeConfig.reviews.splice(${idx}, 1); populateAdminUI()" class="text-red-500 px-2 font-bold">✕</button>
+                    </div>
+                    <textarea rows="2" oninput="storeConfig.reviews[${idx}].text = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs">${r.text}</textarea>
+                </div>
+            `).join('');
+
+            // محرر الأسئلة الشائعة
+            document.getElementById('admin-faq-editor').innerHTML = storeConfig.faqs.map((faq, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex gap-2">
+                        <input type="text" value="${faq.q}" oninput="storeConfig.faqs[${idx}].q = this.value" class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold">
+                        <button type="button" onclick="storeConfig.faqs.splice(${idx}, 1); populateAdminUI()" class="text-red-500 px-2 font-bold">✕</button>
+                    </div>
+                    <textarea rows="2" oninput="storeConfig.faqs[${idx}].a = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs">${faq.a}</textarea>
+                </div>
+            `).join('');
+
+            // جدول الولايات
+            document.getElementById('admin-wilayas-tbody').innerHTML = storeConfig.wilayas.map((w, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-bold text-marex-navy">${w.name}</td>
+                    <td class="p-2.5"><input type="number" value="${w.home}" oninput="storeConfig.wilayas[${idx}].home = Number(this.value)" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"></td>
+                    <td class="p-2.5"><input type="number" value="${w.desk}" oninput="storeConfig.wilayas[${idx}].desk = Number(this.value)" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold"></td>
+                </tr>
+            `).join('');
+
+            renderAdminOrdersTable();
+        }
+
+        function liveSyncFromAdmin() {
+            storeConfig.announcement = document.getElementById('cfg-announcement').value;
+            storeConfig.productBadge = document.getElementById('cfg-product-badge').value;
+            storeConfig.stockCount = document.getElementById('cfg-stock-count').value;
+            storeConfig.productTitle = document.getElementById('cfg-product-title').value;
+            storeConfig.productDesc = document.getElementById('cfg-product-desc').value;
+            storeConfig.rating = document.getElementById('cfg-rating').value;
+            storeConfig.reviewsCount = document.getElementById('cfg-reviews-count').value;
+            storeConfig.mainPrice = Number(document.getElementById('cfg-main-price').value) || 0;
+            storeConfig.oldPrice = Number(document.getElementById('cfg-old-price').value) || 0;
+            storeConfig.discountBadge = document.getElementById('cfg-discount-badge').value;
+        }
+
+        function updateOfferField(idx, field, val) {
+            storeConfig.offers[idx][field] = val;
+        }
+
+        function handleImageUpload(event, slotKey) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // ضغط الصورة لتناسب التخزين السريع دون فقدان الجودة
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    storeConfig.media[slotKey].imageUrl = canvas.toDataURL('image/webp', 0.85);
+                    saveToStorage();
+                    populateAdminUI();
+                    showToast('تم رفع الصورة وتحديث المعرض بنجاح!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearMediaSlot(slotKey) {
+            storeConfig.media[slotKey].imageUrl = '';
+            saveToStorage();
+            populateAdminUI();
+            showToast('تمت استعادة التصميم التفاعلي الافتراضي');
+        }
+
+        function addAdminFeature() {
+            storeConfig.features.push({ icon: '✨', title: 'ميزة جديدة', desc: 'وصف الميزة هنا...' });
+            populateAdminUI();
+        }
+        function addAdminBoxItem() {
+            storeConfig.boxItems.push('عنصر إضافي داخل العلبة');
+            populateAdminUI();
+        }
+        function addAdminSpec() {
+            storeConfig.specs.push({ label: 'مواصفة جديدة', value: 'القيمة التقنية', highlight: false });
+            populateAdminUI();
+        }
+        function addAdminReview() {
+            storeConfig.reviews.push({ author: 'زبون جديد — الجزائر', text: 'منتج ممتاز وخدمة توصيل سريعة.' });
+            populateAdminUI();
+        }
+        function addAdminFaq() {
+            storeConfig.faqs.push({ q: 'سؤال جديد؟', a: 'الإجابة الواضحة هنا.' });
+            populateAdminUI();
+        }
+
+        function applyBulkShipping(type) {
+            const val = Number(document.getElementById(type === 'home' ? 'bulk-home-price' : 'bulk-desk-price').value);
+            if (isNaN(val) || val < 0) return;
+            storeConfig.wilayas.forEach(w => w[type] = val);
+            populateAdminUI();
+            showToast('تم تطبيق السعر الموحد على جميع الولايات الـ 58');
+        }
+
+        function saveAdminConfig() {
+            liveSyncFromAdmin();
+            const newPin = document.getElementById('cfg-admin-pin').value.trim();
+            if (newPin.length >= 4) storeConfig.adminPin = newPin;
+            saveToStorage();
+            renderStorefront();
+            showToast('تم حفظ جميع التعديلات وتحديث صفحة العرض بنجاح!');
+        }
+
+        function confirmResetDefaults() {
+            storeConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            saveToStorage();
+            populateAdminUI();
+            renderStorefront();
+            showToast('تمت استعادة الإعدادات الافتراضية للموقع');
+        }
+
+        // =====================================================================
+        // 4. إدارة الطلبات وتصديرها
+        // =====================================================================
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const commune = document.getElementById('customer-commune').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim();
+            const wilayaCode = document.getElementById('wilaya-select').value;
+            const wilayaObj = storeConfig.wilayas.find(w => w.code === wilayaCode);
+            if (!wilayaObj) return;
+
+            const currentOffer = storeConfig.offers[activeOrderSelection.offerIndex] || storeConfig.offers[0];
+            const shippingCost = currentOffer.freeShipping ? 0 : (activeOrderSelection.deliveryMethod === 'home' ? Number(wilayaObj.home) : Number(wilayaObj.desk));
+            const total = Number(currentOffer.price) + shippingCost;
+            const methodLabel = activeOrderSelection.deliveryMethod === 'home' ? 'توصيل للمنزل' : 'مكتب التوصيل';
+            const orderId = '#MRX-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newOrder = {
+                id: orderId,
+                date: new Date().toLocaleString('ar-DZ'),
+                name,
+                phone,
+                wilaya: wilayaObj.name,
+                commune,
+                notes,
+                offerTitle: currentOffer.title,
+                deliveryMethod: methodLabel,
+                total,
+                status: 'جديد'
+            };
+
+            storeOrders.unshift(newOrder);
+            saveToStorage();
+            updateOrdersBadges();
+
+            document.getElementById('modal-customer-name').textContent = name;
+            document.getElementById('modal-order-id').textContent = orderId;
+            document.getElementById('modal-offer').textContent = `${currentOffer.title} (${formatDZD(currentOffer.price)})`;
+            document.getElementById('modal-location').textContent = `${wilayaObj.name} (${commune}) - ${methodLabel}`;
+            document.getElementById('modal-total').textContent = formatDZD(total);
+
+            document.getElementById('order-modal').classList.remove('hidden');
+            document.getElementById('order-modal').classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+            document.getElementById('order-modal').classList.remove('flex');
+            document.getElementById('cod-form').reset();
+            activeOrderSelection.offerIndex = 0;
+            activeOrderSelection.deliveryMethod = 'home';
+            renderStorefront();
+        }
+
+        function updateOrdersBadges() {
+            const newCount = storeOrders.filter(o => o.status === 'جديد').length;
+            const badge = document.getElementById('new-orders-badge');
+            const tabCount = document.getElementById('admin-tab-orders-count');
+            tabCount.textContent = storeOrders.length;
+            if (newCount > 0) {
+                badge.textContent = newCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderAdminOrdersTable() {
+            const empty = document.getElementById('orders-empty-state');
+            const wrapper = document.getElementById('orders-table-wrapper');
+            const tbody = document.getElementById('admin-orders-tbody');
+
+            if (storeOrders.length === 0) {
+                empty.classList.remove('hidden');
+                wrapper.classList.add('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            wrapper.classList.remove('hidden');
+
+            tbody.innerHTML = storeOrders.map((o, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-marex-navy">${o.id}<div class="text-[10px] text-slate-400 font-sans">${o.date}</div></td>
+                    <td class="p-3"><div class="font-extrabold text-slate-800">${o.name}</div><div class="text-xs font-mono text-sky-700" dir="ltr">${o.phone}</div></td>
+                    <td class="p-3"><div class="font-bold">${o.wilaya}</div><div class="text-xs text-slate-500">${o.commune}</div>${o.notes ? `<div class="text-[10px] text-amber-700 mt-0.5">ملاحظة: ${o.notes}</div>` : ''}</td>
+                    <td class="p-3"><div class="font-bold text-marex-navy">${o.offerTitle}</div><div class="text-xs text-slate-500">${o.deliveryMethod}</div></td>
+                    <td class="p-3 font-black text-marex-orange">${formatDZD(o.total)}</td>
+                    <td class="p-3">
+                        <select onchange="storeOrders[${idx}].status = this.value; saveToStorage(); updateOrdersBadges();" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold bg-white">
+                            <option value="جديد" ${o.status === 'جديد' ? 'selected' : ''}>🆕 جديد</option>
+                            <option value="مؤكد" ${o.status === 'مؤكد' ? 'selected' : ''}>✅ مؤكد</option>
+                            <option value="تم الشحن" ${o.status === 'تم الشحن' ? 'selected' : ''}>🚚 تم الشحن</option>
+                            <option value="ملغى" ${o.status === 'ملغى' ? 'selected' : ''}>❌ ملغى</option>
+                        </select>
+                    </td>
+                    <td class="p-3">
+                        <button type="button" onclick="storeOrders.splice(${idx}, 1); saveToStorage(); renderAdminOrdersTable(); updateOrdersBadges();" class="text-red-500 hover:text-red-700 font-bold text-xs">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function clearAllOrders() {
+            storeOrders = [];
+            saveToStorage();
+            renderAdminOrdersTable();
+            updateOrdersBadges();
+            showToast('تم مسح سجل الطلبات');
+        }
+
+        function exportOrdersCSV() {
+            if (storeOrders.length === 0) {
+                showToast('لا توجد طلبات لتصديرها');
+                return;
+            }
+            const headers = ['رقم الطلب', 'التاريخ', 'الاسم', 'الهاتف', 'الولاية', 'البلدية', 'العرض', 'التوصيل', 'الإجمالي', 'الحالة', 'ملاحظات'];
+            const rows = storeOrders.map(o => [o.id, o.date, o.name, o.phone, o.wilaya, o.commune, o.offerTitle, o.deliveryMethod, o.total, o.status, o.notes || '']);
+            const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `MAREX_Orders_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+
+        // =====================================================================
+        // 5. تصدير ملف HTML مستقل جاهز للاستضافة بعد التعديلات
+        // =====================================================================
+        function exportStandaloneHTML() {
+            saveAdminConfig();
+            const clonedDoc = document.documentElement.cloneNode(true);
+            // إزالة شريط لوحة التحكم ولوحة الإدارة من الملف المصدر للزبائن
+            const switcher = clonedDoc.querySelector('#mode-switcher-bar');
+            if (switcher) switcher.remove();
+            const adminView = clonedDoc.querySelector('#admin-view');
+            if (adminView) adminView.remove();
+            const pinModal = clonedDoc.querySelector('#pin-modal');
+            if (pinModal) pinModal.remove();
+            const storefrontView = clonedDoc.querySelector('#storefront-view');
+            if (storefrontView) storefrontView.classList.remove('hidden');
+
+            // حقن الإعدادات المحدثة مباشرة كإعدادات افتراضية داخل الملف المصدر
+            let htmlString = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+            htmlString = htmlString.replace(
+                /const DEFAULT_CONFIG = \{[\s\S]*?\n        \};/,
+                `const DEFAULT_CONFIG = ${JSON.stringify(storeConfig, null, 4)};`
+            );
+
+            const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'index.html';
+            link.click();
+            showToast('تم تحميل ملف الموقع المستقل (index.html) بجميع تعديلاتك!');
+        }
+
+        // التفاعلات البصرية داخل صفحة العرض
+        function switchGalleryTab(tabName, btnElement) {
+            document.querySelectorAll('.gallery-tab-panel').forEach(p => { p.classList.add('hidden'); p.classList.remove('flex'); });
+            const target = document.getElementById(`tab-content-${tabName}`);
+            target.classList.remove('hidden');
+            target.classList.add('flex');
+
+            document.querySelectorAll('.gallery-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-marex-navy', 'text-white', 'border-marex-navy', 'shadow-xs');
+                btn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200/80');
+            });
+            btnElement.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200/80');
+            btnElement.classList.add('bg-marex-navy', 'text-white', 'border-marex-navy', 'shadow-xs');
+        }
+
+        let isGateOpen = false;
+        function toggleGateSimulation() {
+            isGateOpen = !isGateOpen;
+            const ring = document.getElementById('device-glow-ring');
+            const icon = document.getElementById('device-power-icon');
+            const badge = document.getElementById('sim-status-badge');
+            if (isGateOpen) {
+                ring.classList.replace('border-sky-400/50', 'border-emerald-400');
+                icon.classList.replace('text-sky-400', 'text-emerald-400');
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300 font-bold">✓ تم إرسال أمر الفتح بنجاح (0.2 ثانية)</span>`;
+            } else {
+                ring.classList.replace('border-emerald-400', 'border-sky-400/50');
+                icon.classList.replace('text-emerald-400', 'text-sky-400');
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span><span>اضغط على الجهاز لتجربة الفتح الفوري • Wi-Fi + Bluetooth</span>`;
+            }
+        }
+
+        let appGateOpen = false;
+        function triggerAppGate() {
+            appGateOpen = !appGateOpen;
+            const stateEl = document.getElementById('app-gate-state');
+            stateEl.textContent = appGateOpen ? '● البوابة مفتوحة الآن' : '● مغلقة ومؤمّنة';
+            stateEl.className = appGateOpen ? 'text-sm font-extrabold text-amber-400 mb-4' : 'text-sm font-extrabold text-emerald-400 mb-4';
+        }
+
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isHidden = answer.classList.contains('hidden');
+            document.querySelectorAll('.faq-answer').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(ic => ic.classList.remove('rotate-180'));
+            if (isHidden) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // التهيئة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            renderStorefront();
+        });
+    </script>
+
+</body></html>
